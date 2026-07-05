@@ -1,0 +1,223 @@
+<!doctype html>
+<!-- Self-contained static site: ready for GitHub and Railway deployment. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3efe7">
+  <title>Therapy Modality Matcher</title>
+  <style>
+    :root{--ink:#1d2926;--muted:#5e6b67;--paper:#fbfaf7;--wash:#f1eee7;--sage:#2f675b;--sage2:#dceae5;--clay:#a8553d;--gold:#d49a3a;--line:#d9d8d1;--white:#fff;--shadow:0 18px 60px rgba(29,41,38,.10);--radius:24px}
+    *{box-sizing:border-box}
+    html{font-size:16px;scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 10% 8%,#fff 0,transparent 32%),radial-gradient(circle at 92% 90%,#dce8e3 0,transparent 34%),var(--wash);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55;min-height:100vh}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    a{color:var(--sage);text-underline-offset:3px}
+    .shell{width:min(840px,calc(100% - 32px));margin:auto;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:24px 4px 16px;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:760;letter-spacing:-.01em}
+    .mark{width:34px;height:34px;border-radius:50% 50% 45% 55%;background:var(--sage);position:relative;transform:rotate(-8deg)}
+    .mark:after{content:"";position:absolute;width:10px;height:17px;border:2px solid #fff;border-width:0 2px 2px 0;left:11px;top:6px;transform:rotate(35deg)}
+    .text-button{border:0;background:transparent;color:var(--muted);padding:8px;border-radius:8px}
+    .text-button:hover,.text-button:focus-visible{color:var(--ink);background:rgba(255,255,255,.65)}
+    main{display:grid;align-items:center;padding:20px 0 42px}
+    .card{background:rgba(251,250,247,.94);border:1px solid rgba(217,216,209,.9);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(25px,6vw,56px);animation:arrive .28s ease both}
+    @keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .eyebrow{margin:0 0 12px;color:var(--clay);font-weight:750;text-transform:uppercase;letter-spacing:.11em;font-size:.75rem}
+    h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.12;letter-spacing:-.025em;margin-top:0}
+    h1{font-size:clamp(2.35rem,7vw,4.6rem);max-width:720px;margin-bottom:22px;font-weight:500}
+    h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:500;margin-bottom:16px}
+    h3{font-size:1.35rem;font-weight:500;margin-bottom:8px}
+    .lead{font-size:clamp(1.03rem,2.2vw,1.2rem);color:var(--muted);max-width:680px;margin:0 0 28px}
+    .note{border-left:3px solid var(--gold);background:#f8f2e6;padding:14px 16px;border-radius:0 12px 12px 0;color:#554d40;margin:22px 0}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+    .btn{border:1px solid transparent;border-radius:999px;padding:13px 21px;font-weight:720;transition:.15s ease;min-height:48px}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:focus-visible,.choice:focus-visible,.goal:focus-visible{outline:3px solid rgba(47,103,91,.25);outline-offset:3px}
+    .primary{background:var(--sage);color:#fff;box-shadow:0 8px 20px rgba(47,103,91,.18)}
+    .primary:hover{background:#25564d}
+    .secondary{background:transparent;border-color:var(--line);color:var(--ink)}
+    .secondary:hover{background:#fff}
+    .danger{background:var(--clay);color:#fff}
+    .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+    .progress-wrap{margin-bottom:30px}
+    .progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.86rem;margin-bottom:9px}
+    .progress{height:6px;background:#e7e5df;border-radius:99px;overflow:hidden}
+    .progress span{display:block;height:100%;background:var(--sage);border-radius:inherit;transition:width .3s ease}
+    .choice-list,.goal-grid{display:grid;gap:11px;margin-top:25px}
+    .choice,.goal{position:relative;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;padding:15px 17px;color:var(--ink);transition:.15s ease}
+    .choice:hover,.goal:hover{border-color:#9db8b0;background:#fbfdfc;transform:translateY(-1px)}
+    .choice.selected,.goal.selected{border:2px solid var(--sage);background:var(--sage2);padding:14px 16px}
+    .choice small{display:block;color:var(--muted);margin-top:3px}
+    .likert{grid-template-columns:repeat(5,1fr);gap:8px}
+    .likert .choice{text-align:center;padding:14px 6px;min-height:82px;display:grid;place-content:center}
+    .likert strong{font-size:1.15rem}
+    .likert small{font-size:.73rem;line-height:1.25;margin-top:4px}
+    .skip{margin-top:12px;width:100%;border:0;background:transparent;color:var(--muted);padding:10px;text-decoration:underline;text-underline-offset:3px}
+    .goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .goal{display:flex;gap:12px;align-items:flex-start}
+    .check{flex:0 0 auto;width:22px;height:22px;border:1px solid #aeb5b1;border-radius:7px;display:grid;place-items:center;margin-top:1px}
+    .selected .check{background:var(--sage);border-color:var(--sage);color:#fff}
+    .counter{color:var(--muted);font-size:.9rem;margin-top:14px}
+    .support{border-top:5px solid var(--clay)}
+    .support-number{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding:17px 0}
+    .support-number strong{display:block;font-size:1.1rem}
+    .phone{white-space:nowrap;font-size:1.25rem;font-weight:800;color:var(--clay);text-decoration:none}
+    .review-list{display:grid;gap:10px;margin:24px 0}
+    details{border:1px solid var(--line);border-radius:13px;background:#fff;padding:0 15px}
+    summary{cursor:pointer;padding:14px 0;font-weight:700}
+    .review-row{display:grid;grid-template-columns:1fr auto;gap:15px;border-top:1px solid #ecebe6;padding:11px 0;font-size:.92rem}
+    .review-row span:last-child{color:var(--sage);font-weight:700;text-align:right}
+    .result-hero{background:var(--sage);color:#fff;border-radius:19px;padding:clamp(22px,5vw,38px);margin:22px 0 28px}
+    .result-hero .eyebrow{color:#c9e3da}
+    .result-hero h2{margin-bottom:11px}
+    .result-hero p{color:#e3efeb;margin:0}
+    .confidence{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:7px 12px;border-radius:99px;font-size:.82rem;font-weight:750;margin-top:17px}
+    .dot{width:8px;height:8px;background:#d9b05e;border-radius:50%}
+    .scores{display:grid;gap:14px;margin:22px 0 34px}
+    .score-head{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:6px}
+    .bar{height:10px;background:#e7e5df;border-radius:99px;overflow:hidden}
+    .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--sage),#65a191);border-radius:inherit}
+    .result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+    .result-card{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+    .result-card p,.result-card li{font-size:.93rem;color:#4e5b57}
+    .result-card ul{padding-left:19px;margin-bottom:0}
+    .section{margin-top:36px}
+    .rank{font-family:ui-sans-serif,system-ui;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);font-weight:800}
+    footer{display:flex;justify-content:center;text-align:center;color:var(--muted);font-size:.8rem;padding:20px 10px 28px}
+    .modal{position:fixed;inset:0;background:rgba(16,28,24,.48);display:grid;place-items:center;padding:18px;z-index:20}
+    .modal[hidden]{display:none}
+    .modal-panel{background:var(--paper);width:min(650px,100%);max-height:88vh;overflow:auto;border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+    .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+    .icon-btn{border:1px solid var(--line);background:#fff;width:40px;height:40px;border-radius:50%;font-size:1.25rem}
+    .tiny{font-size:.82rem;color:var(--muted)}
+    .test-alert{background:#fee;border:2px solid #b22;padding:12px;margin-bottom:16px;border-radius:10px}
+    @media(max-width:650px){.shell{width:min(100% - 20px,840px)}header{padding-top:14px}.card{border-radius:19px}.goal-grid,.result-grid{grid-template-columns:1fr}.likert{grid-template-columns:1fr}.likert .choice{text-align:left;min-height:auto;display:flex;align-items:center;gap:10px;padding:13px 15px}.likert .choice.selected{padding:12px 14px}.likert small{font-size:.84rem;margin:0}.support-number{align-items:flex-start;flex-direction:column;gap:5px}}
+    @media print{body{background:#fff}.shell{width:100%}header,footer,.no-print,.modal{display:none!important}main{display:block;padding:0}.card{box-shadow:none;border:0;padding:0}.result-card{break-inside:avoid}.result-hero{background:#fff;color:#000;border:2px solid #333}.result-hero p{color:#333}.confidence{border-color:#555}.scores .bar{border:1px solid #777}.scores .bar span{background:#555}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"></span><span>Therapy Modality Matcher</span></div>
+      <button class="text-button" id="aboutBtn" type="button">About this tool</button>
+    </header>
+    <main id="app" tabindex="-1"></main>
+    <footer>A reflective preference tool, not a clinical assessment.</footer>
+  </div>
+
+  <div class="modal" id="aboutModal" hidden role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-panel">
+      <div class="modal-head"><div><p class="eyebrow">About</p><h2 id="aboutTitle">A starting point for a conversation</h2></div><button class="icon-btn" id="closeAbout" aria-label="Close">×</button></div>
+      <p>This questionnaire compares preferences associated with psychodynamic/psychoanalytic, cognitive behavioural (CBT), person-centred/humanistic and existential therapy.</p>
+      <p>It is not validated as a clinical instrument. It does not diagnose, assess risk, or decide which treatment you need. A good fit also depends on your needs, evidence, safety, access, culture, the practitioner’s competence and the relationship you build together.</p>
+      <p>Your responses stay in this browser tab. There is no account, database, tracking or analytics.</p>
+      <p class="tiny">Version 1.0 · Built as a self-contained offline questionnaire.</p>
+    </div>
+  </div>
+
+  <script>
+  'use strict';
+  const MODS=['psychodynamic','cbt','person_centred','existential'];
+  const NAMES={psychodynamic:'Psychodynamic / psychoanalytic',cbt:'CBT',person_centred:'Person-centred / humanistic',existential:'Existential'};
+  const COPY={
+    psychodynamic:{summary:'Looks beneath the surface at unconscious processes, earlier relationships, defences and recurring patterns. The therapy relationship may itself become material for understanding.',frustration:'It can feel slow, ambiguous or interpretive if you want rapid structure and techniques.',session:'A first session may range across what brings you now, your history and relationships. The therapist may listen for patterns and leave space for associations rather than follow a fixed agenda.',questions:['How do you use what happens between us in the therapy?','How open-ended is your way of working?']},
+    cbt:{summary:'Structured and collaborative, focusing on current difficulties, links among thoughts, feelings, bodily reactions and behaviour, practical techniques and active practice.',frustration:'It can feel too structured if you mainly want open-ended relational or philosophical exploration.',session:'A first session often clarifies the current problem, how it affects you and what you hope will change. You may agree initial goals and begin mapping patterns to work on.',questions:['How do you adapt CBT when a standard exercise does not fit?','What kind of practice is usually expected between sessions?']},
+    person_centred:{summary:'Non-directive work in which empathy, acceptance and genuineness support self-awareness, emotional expression and self-directed growth.',frustration:'It can feel insufficiently directive if you want interpretation, advice, homework or a defined protocol.',session:'A first session is likely to make room for your experience at your pace. The therapist may focus on understanding you closely rather than diagnosing the problem or setting a programme.',questions:['How do you balance following me with helping when I feel stuck?','What does person-centred work look like in your sessions?']},
+    existential:{summary:'Explores meaning, choice, responsibility, limitation, uncertainty, relationship and the assumptions through which a person lives.',frustration:'It can feel too broad or uncertain if you want only rapid symptom reduction or definitive answers.',session:'A first session may explore what matters, what feels constrained and how you are living with choice or uncertainty. The therapist may question assumptions without claiming a single right answer.',questions:['How do you connect existential exploration with the difficulty that brought me?','How active are you in questioning my assumptions?']}
+  };
+  const ITEMS=[
+    ['Q01','Understanding things that influence me without me fully realising it could help me change.',[2,-1,0,1]],
+    ['Q02','Practising specific skills between sessions sounds like an important part of therapy.',[-1,2,-1,0]],
+    ['Q03','Feeling understood is important for me to make progress in therapy.',[0,-1,2,1]],
+    ['Q04','Therapy should help me question the way I see myself and my life.',[1,0,0,2]],
+    ['Q05','I want to explore how earlier relationships may be repeated in my life now.',[2,0,1,0]],
+    ['Q06','I would like therapy to begin with a clear problem and practical goals.',[-1,2,-1,-1]],
+    ['Q07','Having space to express feelings without being analysed or directed is important to me.',[-1,-1,2,1]],
+    ['Q08','Questions about meaning, the choices I make, my limits or death feel connected to why I am seeking therapy.',[0,-1,0,2]],
+    ['Q09','I am comfortable with a therapist suggesting explanations I might not agree with at first.',[2,0,-2,0]],
+    ['Q10','I would value a therapist who teaches techniques and helps me test whether they work.',[-1,2,-1,0]],
+    ['Q11','I don\'t want my therapist to act as if they know me better than I know myself.',[-1,0,2,1]],
+    ['Q12','I want my therapist to explore different perspectives with me instead of giving one "right" answer.',[0,0,1,2]],
+    ['Q13','How I relate to the therapist may reveal patterns that also occur in my other relationships.',[2,0,1,1]],
+    ['Q14','I want therapy to focus on helping me move forward rather than exploring every part of my experience.',[-2,2,0,-1]],
+    ['Q15','Feeling accepted without judgement would help me change.',[0,0,2,1]],
+    ['Q16','I want a therapist who pays attention to what happens between us during therapy.',[1,-1,1,2]],
+    ['Q17','I am prepared for therapy to be open-ended and for understanding to emerge gradually.',[2,-2,1,1]],
+    ['Q18','I am willing to monitor patterns, complete exercises and review measurable progress.',[-1,2,-1,0]],
+    ['Q19','I\'d rather work out my own answers than have my therapist tell me what to do.',[-1,-2,2,1]],
+    ['Q20','I\'m open to exploring what my difficulties say about the way I\'m living, not just how to make them go away.',[1,-1,1,2]]
+  ].map(x=>({id:x[0],text:x[1],weights:Object.fromEntries(MODS.map((m,i)=>[m,x[2][i]]))}));
+  const GOALS=[
+    ['G01','Help with a specific difficulty',{cbt:1}],['G02','Practical coping skills',{cbt:1}],['G03','Understanding repeating patterns',{psychodynamic:1}],['G04','Exploring relationships',{psychodynamic:1,person_centred:1}],['G05','A safe place to express feelings',{person_centred:1}],['G06','Greater self-acceptance',{person_centred:1}],['G07','Meaning, purpose or direction',{existential:1}],['G08','Facing a major change, loss, death or uncertainty',{existential:1}],['G09','Understanding who I am and how I live',{existential:1,psychodynamic:1}],['G10','Unsure',{}]
+  ].map(x=>({id:x[0],text:x[1],scores:x[2]}));
+  const FORCED=[
+    {id:'F01',prompt:'For repeating painful relationships, which sounds more useful?',options:[['Explore patterns from earlier relationships, including how they show up in therapy.',{psychodynamic:3}],['Identify present triggers, thoughts and behaviours, then practise different responses.',{cbt:3}]]},
+    {id:'F02',prompt:'When feeling lost, which response would you prefer?',options:[['A deeply accepting space in which I can hear myself and find my own direction.',{person_centred:3,existential:1}],['Help me question how I see my life, the choices I face and what matters to me.',{existential:3,person_centred:1}]]},
+    {id:'F03',prompt:'Which frustration would you tolerate more readily?',options:[['Therapy sometimes feels slow, uncertain and focused on finding hidden meanings.',{psychodynamic:3}],['Therapy asks me to complete structured exercises outside sessions.',{cbt:3}]]},
+    {id:'F04',prompt:'Which way of working with a therapist feels more comfortable?',options:[['The therapist trusts my capacity to grow and mostly follows my experience.',{person_centred:3}],['The therapist actively helps me question how I understand and live my life.',{existential:3}]]}
+  ].map(f=>({...f,options:f.options.map(o=>({text:o[0],scores:o[1]}))}));
+  const SCALE={1:'Strongly disagree',2:'Disagree',3:'Unsure or mixed',4:'Agree',5:'Strongly agree'};
+  const EMPTY={screen:'intro',urgent:null,goals:[],answers:{},forced:{},qIndex:0,fIndex:0,order:[]};
+  let state=load();
+  const app=document.getElementById('app');
+
+  function shuffled(a){a=[...a];for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  function balancedOrder(){const buckets=Object.fromEntries(MODS.map(m=>[m,[]]));ITEMS.forEach(q=>{const max=Math.max(...MODS.map(m=>q.weights[m]));const lead=MODS.find(m=>q.weights[m]===max);buckets[lead].push(q.id)});MODS.forEach(m=>buckets[m]=shuffled(buckets[m]));const out=[];while(out.length<ITEMS.length){shuffled(MODS).forEach(m=>{if(buckets[m].length)out.push(buckets[m].pop())})}return out}
+  function load(){try{const s=JSON.parse(sessionStorage.getItem('therapy-matcher')||'null');if(s&&s.screen)return {...EMPTY,...s,order:s.order?.length?s.order:balancedOrder()}}catch(e){}return {...EMPTY,order:balancedOrder()}}
+  function save(){try{sessionStorage.setItem('therapy-matcher',JSON.stringify(state))}catch(e){}}
+  function set(patch){state={...state,...patch};save();render()}
+  function escapeHTML(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+  function frame(content,cls=''){app.innerHTML=`<section class="card ${cls}">${content}</section>`;app.focus({preventScroll:true});window.scrollTo(0,0)}
+  function progress(label,current,total){return `<div class="progress-wrap"><div class="progress-meta"><span>${label}</span><span>${current} of ${total}</span></div><div class="progress"><span style="width:${Math.round(current/total*100)}%"></span></div></div>`}
+  function render(){
+    if(state.urgent===true&&state.screen!=='support')state.screen='support';
+    const views={intro,gate,support,goals,question,tradeoff,review,results};(views[state.screen]||intro)();
+  }
+  function intro(){frame(`<p class="eyebrow">Find a possible starting point</p><h1>What kind of therapy might fit the way you want to work?</h1><p class="lead">Reflect on your preferences and compare four established approaches. There are no right answers—and the result is a conversation starter, not a prescription.</p><div class="note"><strong>Before you begin:</strong> This takes about 7 minutes. It does not diagnose you, assess clinical need or tell you which treatment you need.</div><div class="actions"><button class="btn primary" onclick="set({screen:'gate'})">Begin reflection</button>${hasProgress()?'<button class="btn secondary" onclick="resetAll()">Start over</button>':''}</div>`)}
+  function hasProgress(){return state.goals.length||Object.keys(state.answers).length||Object.keys(state.forced).length}
+  function gate(){frame(`<p class="eyebrow">First, a safety check</p><h2>Are you in immediate danger, or do you feel unable to keep yourself or someone else safe right now?</h2><p class="lead">This tool cannot help in an emergency. Your answer is not scored or used to calculate risk.</p><div class="choice-list"><button class="choice" onclick="set({urgent:true,screen:'support'})"><strong>Yes, I need immediate support</strong></button><button class="choice" onclick="set({urgent:false,screen:'goals'})"><strong>No, continue to the questionnaire</strong></button></div><div class="actions"><button class="btn secondary" onclick="set({screen:'intro'})">Back</button></div>`)}
+  function support(){frame(`<p class="eyebrow">Please pause here</p><h2>Get support now</h2><p class="lead">You do not have to handle this alone. This questionnaire has stopped and no result will be calculated.</p><div class="support-number"><div><strong>Immediate danger or emergency</strong><span>Call emergency services or go to A&amp;E now.</span></div><a class="phone" href="tel:999">Call 999</a></div><div class="support-number"><div><strong>Urgent mental health help</strong><span>Call NHS 111 and select the mental health option.</span></div><a class="phone" href="tel:111">Call 111</a></div><div class="support-number"><div><strong>Someone to listen, any time</strong><span>Samaritans is free from any phone, 24 hours a day.</span></div><a class="phone" href="tel:116123">116 123</a></div><p class="tiny">UK guidance. If you are elsewhere, call your local emergency number or crisis service.</p><div class="actions"><button class="btn secondary" onclick="resetAll()">Return to the beginning</button></div>`, 'support')}
+  function goals(){const cards=GOALS.map(g=>`<button class="goal ${state.goals.includes(g.id)?'selected':''}" onclick="toggleGoal('${g.id}')" aria-pressed="${state.goals.includes(g.id)}"><span class="check">${state.goals.includes(g.id)?'✓':''}</span><span>${g.text}</span></button>`).join('');frame(`<p class="eyebrow">Your priorities</p><h2>What would you most like from therapy?</h2><p class="lead">Choose up to three. You can also continue without choosing.</p><div class="goal-grid">${cards}</div><p class="counter" aria-live="polite">${state.goals.length} of 3 selected</p><div class="actions"><button class="btn primary" onclick="set({screen:'question',qIndex:0})">Continue</button><button class="btn secondary" onclick="set({screen:'gate'})">Back</button></div>`)}
+  function toggleGoal(id){let goals=[...state.goals];if(goals.includes(id))goals=goals.filter(x=>x!==id);else{if(goals.length>=3)return;if(id==='G10')goals=['G10'];else{goals=goals.filter(x=>x!=='G10');goals.push(id)}}set({goals})}
+  function question(){const q=ITEMS.find(x=>x.id===state.order[state.qIndex]);if(!q){set({screen:'tradeoff',fIndex:0});return}const selected=state.answers[q.id];const choices=Object.entries(SCALE).map(([n,label])=>`<button class="choice ${selected===+n?'selected':''}" onclick="answerQ('${q.id}',${n})" aria-pressed="${selected===+n}"><strong>${n}</strong><small>${label}</small></button>`).join('');frame(`${progress('Your preferences',state.qIndex+1,ITEMS.length)}<p class="eyebrow">How much do you agree?</p><h2>${q.text}</h2><div class="choice-list likert">${choices}</div><button class="skip" onclick="answerQ('${q.id}',null)">${selected===null?'Skipped · ':' '}This does not make sense to me</button><div class="actions"><button class="btn secondary" onclick="qBack()">Back</button>${selected!==undefined?'<button class="btn primary" onclick="qNext()">Continue</button>':''}</div>`)}
+  function answerQ(id,value){state.answers={...state.answers,[id]:value};save();qNext()}
+  function qNext(){if(state.qIndex>=ITEMS.length-1)set({screen:'tradeoff',fIndex:0});else set({qIndex:state.qIndex+1})}
+  function qBack(){if(state.qIndex===0)set({screen:'goals'});else set({qIndex:state.qIndex-1})}
+  function tradeoff(){const f=FORCED[state.fIndex];if(!f){set({screen:'review'});return}const selected=state.forced[f.id];const choices=f.options.map((o,i)=>`<button class="choice ${selected===i?'selected':''}" onclick="answerF('${f.id}',${i})" aria-pressed="${selected===i}">${o.text}</button>`).join('');frame(`${progress('Closer calls',state.fIndex+1,FORCED.length)}<p class="eyebrow">If you had to choose</p><h2>${f.prompt}</h2><p class="lead">Your answers here help us recommend between therapies that are otherwise closely matched.</p><div class="choice-list">${choices}</div><div class="actions"><button class="btn secondary" onclick="fBack()">Back</button>${selected!==undefined?'<button class="btn primary" onclick="fNext()">Continue</button>':''}<button class="text-button" onclick="answerF('${f.id}',null)">Skip this choice</button></div>`)}
+  function answerF(id,value){state.forced={...state.forced,[id]:value};save();fNext()}
+  function fNext(){if(state.fIndex>=FORCED.length-1)set({screen:'review'});else set({fIndex:state.fIndex+1})}
+  function fBack(){if(state.fIndex===0)set({screen:'question',qIndex:ITEMS.length-1});else set({fIndex:state.fIndex-1})}
+  function review(){const goalText=state.goals.length?state.goals.map(id=>GOALS.find(g=>g.id===id).text).join(', '):'None selected';const qr=state.order.map((id,i)=>{const q=ITEMS.find(x=>x.id===id),v=state.answers[id];return `<div class="review-row"><span>${i+1}. ${q.text}</span><span>${v===null?'Skipped':v?SCALE[v]:'Not answered'}</span></div>`}).join('');const fr=FORCED.map((f,i)=>{const v=state.forced[f.id];return `<div class="review-row"><span>${f.prompt}</span><span>${v===null?'Skipped':v!==undefined?f.options[v].text:'Not answered'}</span></div>`}).join('');frame(`<p class="eyebrow">Review</p><h2>Ready to see your reflection?</h2><p class="lead">You can revisit any section before calculating your result.</p><div class="review-list"><details><summary>Goals</summary><div class="review-row"><span>Your priorities</span><span>${escapeHTML(goalText)}</span></div></details><details><summary>20 preference statements</summary>${qr}</details><details><summary>4 trade-offs</summary>${fr}</details></div><div class="actions"><button class="btn primary" onclick="set({screen:'results'})">Show my result</button><button class="btn secondary" onclick="set({screen:'tradeoff',fIndex:0})">Edit trade-offs</button><button class="text-button" onclick="set({screen:'question',qIndex:0})">Review statements</button></div>`)}
+
+  function calculate(input=state){const raw=Object.fromEntries(MODS.map(m=>[m,0])),min={...raw},max={...raw},contrib=Object.fromEntries(MODS.map(m=>[m,[]]));let unclear=0,answered=0;
+    ITEMS.forEach(q=>{const r=input.answers[q.id];if(r===undefined||r===null){unclear++;return}answered++;if(r===3)unclear++;MODS.forEach(m=>{const w=q.weights[m],c=(r-3)*w;raw[m]+=c;min[m]+=-2*Math.abs(w);max[m]+=2*Math.abs(w);if(c)contrib[m].push({value:c,text:`“${q.text}” — ${SCALE[r].toLowerCase()}`})})});
+    (input.goals||[]).forEach(id=>{const g=GOALS.find(x=>x.id===id);if(!g)return;Object.entries(g.scores).forEach(([m,v])=>{raw[m]+=v;max[m]+=v;contrib[m].push({value:v,text:`Your goal: ${g.text}`})})});
+    FORCED.forEach(f=>{const idx=input.forced?.[f.id];if(idx===undefined||idx===null)return;Object.entries(f.options[idx].scores).forEach(([m,v])=>{raw[m]+=v;max[m]+=v;contrib[m].push({value:v,text:`You preferred: ${f.options[idx].text}`})})});
+    const scores=Object.fromEntries(MODS.map(m=>[m,max[m]===min[m]?50:Math.max(0,Math.min(100,100*(raw[m]-min[m])/(max[m]-min[m]))) ]));const ranked=[...MODS].sort((a,b)=>scores[b]-scores[a]||MODS.indexOf(a)-MODS.indexOf(b));const lead=scores[ranked[0]]-scores[ranked[1]];const low=unclear>ITEMS.length*.25;const confidence=low?'Low information':lead>=12?'Clear':lead>=8?'Moderate':'Mixed';return{raw,min,max,scores,ranked,lead,confidence,answered,unclear,contrib}}
+  function reasonsFor(res,m,positive=true){return res.contrib[m].filter(x=>positive?x.value>0:x.value<0).sort((a,b)=>positive?b.value-a.value:a.value-b.value).slice(0,3).map(x=>x.text)}
+  function results(){const r=calculate(),top=r.ranked[0],second=r.ranked[1];const scoreRows=r.ranked.map(m=>`<div><div class="score-head"><span>${NAMES[m]}</span><span>${Math.round(r.scores[m])}</span></div><div class="bar" aria-label="${NAMES[m]}: ${Math.round(r.scores[m])} out of 100"><span style="width:${r.scores[m]}%"></span></div></div>`).join('');const cards=[top,second].map((m,i)=>{const why=reasonsFor(r,m,true);const tensions=reasonsFor(r,m,false);return `<article class="result-card"><p class="rank">${i?'Also compatible':'Closest match'}</p><h3>${NAMES[m]}</h3><p>${COPY[m].summary}</p><h3>Why it surfaced</h3>${why.length?`<ul>${why.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul>`:'<p>Your answers did not strongly favour particular features of this approach.</p>'}<h3>Possible tension</h3><p>${COPY[m].frustration}</p>${tensions.length?`<ul>${tensions.slice(0,2).map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul>`:''}</article>`}).join('');const qs=[...COPY[top].questions,...COPY[second].questions];frame(`<p class="eyebrow">Your reflection</p><h1>${NAMES[top]} may be a compatible starting point.</h1><div class="result-hero"><p class="eyebrow">Your top two</p><h2>${NAMES[top]} <span style="opacity:.55">+</span> ${NAMES[second]}</h2><p>Your preferences lean most towards these approaches. That is not the same as a clinical recommendation.</p><span class="confidence"><span class="dot"></span>${r.confidence} confidence</span></div>${r.confidence==='Low information'?'<div class="note"><strong>Limited signal:</strong> More than a quarter of the statements were skipped or answered as unsure/mixed. Treat the ranking especially lightly.</div>':r.confidence==='Mixed'?'<div class="note"><strong>A blended picture:</strong> The top scores are close. Your preferences may cross modality boundaries, which is common.</div>':''}<section class="section"><h2>All four scores</h2><p class="lead">Scores are relative preference matches, not measures of effectiveness or clinical suitability.</p><div class="scores">${scoreRows}</div></section><section class="section"><h2>Your leading approaches</h2><div class="result-grid">${cards}</div></section><section class="section"><h2>What a first session may feel like</h2><div class="result-grid"><div class="result-card"><h3>${NAMES[top]}</h3><p>${COPY[top].session}</p></div><div class="result-card"><h3>${NAMES[second]}</h3><p>${COPY[second].session}</p></div></div></section><section class="section"><h2>Questions for a therapist</h2><div class="result-card"><ul>${qs.map(q=>`<li>${q}</li>`).join('')}<li>How would you decide whether your approach fits what I need?</li><li>How will we review whether therapy is helping?</li></ul></div></section><div class="note"><strong>A useful next step:</strong> Consider an initial consultation. Share what appealed—and what worried you—and decide together whether the therapist’s approach, experience and way of relating feel suitable.</div><p class="tiny">This is a preference tool, not clinical advice. Clinical need, evidence, risk, therapist competence, access and informed preference should be discussed with a qualified practitioner.</p><div class="actions no-print"><button class="btn primary" onclick="window.print()">Print or save as PDF</button><button class="btn secondary" onclick="set({screen:'review'})">Review answers</button><button class="text-button" onclick="resetAll()">Start over</button></div>`)}
+  function resetAll(){if(hasProgress()&&!confirm('Clear your answers and start again?'))return;state={...EMPTY,order:balancedOrder()};save();render()}
+  document.getElementById('aboutBtn').onclick=()=>{document.getElementById('aboutModal').hidden=false;document.getElementById('closeAbout').focus()};
+  document.getElementById('closeAbout').onclick=()=>{document.getElementById('aboutModal').hidden=true;document.getElementById('aboutBtn').focus()};
+  document.getElementById('aboutModal').onclick=e=>{if(e.target.id==='aboutModal')document.getElementById('closeAbout').click()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('aboutModal').hidden)document.getElementById('closeAbout').click()});
+  function selfTests(){const base=()=>({...EMPTY,goals:[],answers:{},forced:{}}),assert=(ok,msg)=>{if(!ok)throw Error(msg)};let r;
+    r=calculate(base());assert(MODS.every(m=>r.scores[m]===50),'empty is neutral');
+    let s=base();ITEMS.forEach(q=>s.answers[q.id]=3);r=calculate(s);assert(MODS.every(m=>r.scores[m]===50),'neutral answers normalize to 50');assert(r.confidence==='Low information','neutral answers are low information');
+    s=base();ITEMS.forEach(q=>s.answers[q.id]=null);r=calculate(s);assert(r.answered===0&&r.confidence==='Low information','skips are low information');
+    s=base();s.goals=['G01'];r=calculate(s);assert(r.scores.cbt===100&&r.raw.cbt===1,'goal bonus');
+    s=base();s.forced={F01:0};r=calculate(s);assert(r.scores.psychodynamic===100&&r.raw.psychodynamic===3,'forced bonus');
+    s=base();ITEMS.forEach(q=>s.answers[q.id]=3);s.answers.Q01=5;r=calculate(s);assert(r.scores.psychodynamic>r.scores.cbt,'weighted contribution');
+    s=base();ITEMS.forEach(q=>s.answers[q.id]=3);r=calculate(s);assert(r.lead===0,'tie');
+    return true
+  }
+  try{selfTests()}catch(e){console.error('Scoring self-test failed:',e);app.insertAdjacentHTML('beforebegin',`<div class="test-alert">Internal scoring check failed: ${escapeHTML(e.message)}</div>`)}
+  window.TherapyMatcher={calculate,selfTests,ITEMS,GOALS,FORCED};
+  render();
+  </script>
+</body>
+</html>
